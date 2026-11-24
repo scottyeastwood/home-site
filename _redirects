@@ -10,3 +10,9 @@
 /events-page            /                                                                     301
 /feed                   /                                                                     301
 /product-page/*         /                                                                     301
+
+# Content merges (2026-11-23): redundant pages 301'd into their stronger siblings
+/blog/time-management-for-entrepreneurs        /blog/christian-time-management-for-entrepreneurs   301
+/blog/time-management-for-entrepreneurs.html   /blog/christian-time-management-for-entrepreneurs   301
+/blog/faith-driven-business-coaching           /christian-business-coach/                          301
+/blog/faith-driven-business-coaching.html      /christian-business-coach/                          301
