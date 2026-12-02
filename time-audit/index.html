@@ -175,13 +175,12 @@
     <!-- EMAIL GATE -->
     <div id="emailStep" class="step">
       <div class="teaser">
-        <div class="r-badge" id="teaserBadge">Your audit is ready</div>
-        <div class="big" id="teaserNum">--</div>
-        <div style="font-size:13px;color:var(--grey);font-weight:600;margin-top:2px;">estimated hours you could reclaim per week</div>
-        <div class="blurwrap">Your top 3 leaks: xxxxxxxx, xxxxxxxx, xxxxxxxx and the first fix for each</div>
+        <div class="r-badge" id="teaserBadge">Your audit is complete</div>
+        <div class="big" id="teaserNum" style="font-size:clamp(40px,11vw,60px);line-height:1;">&#128274;</div>
+        <div class="blurwrap" style="margin-top:8px;">~XX hours a week &middot; your top 3 time leaks &middot; the first fix for each</div>
       </div>
-      <div class="gate-h">Where should I send your full results?</div>
-      <div class="gate-p">Enter your email to unlock your top 3 time leaks, the first fix for each, and what those hours add up to in a year.</div>
+      <div class="gate-h">Enter your email to see how many hours are being wasted in your week</div>
+      <div class="gate-p">Plus what those hours add up to over a full year, your top 3 time leaks, and the first fix for each, sent straight to your inbox.</div>
       <div id="formMount"></div>
     </div>
 
@@ -429,9 +428,8 @@ function finishQuiz(){
   RESULT = compute();
   try{ localStorage.setItem("timeAuditResult", JSON.stringify(RESULT)); }catch(e){}
   gtag("event","time_audit_complete",{bucket:RESULT.bucket, est_hours:RESULT.mid});
-  // teaser
-  document.getElementById("teaserNum").textContent = "~" + RESULT.mid;
-  document.getElementById("teaserBadge").textContent = "Your audit is ready";
+  // teaser stays gated: the hours number is NOT revealed until after the email
+  document.getElementById("teaserBadge").textContent = "Your audit is complete";
   // mount GHL form (with prefill params if keys provided)
   mountForm();
   showStep("emailStep");

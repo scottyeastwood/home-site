@@ -35,7 +35,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is the Block Finder?","acceptedAnswer":{"@type":"Answer","text":"The Block Finder is a free 2-minute diagnostic that identifies the number one invisible block capping your growth, fear, lack of clarity, priority, discipline, or a limiting belief, and gives you a specific first move to clear it."}},
 {"@type":"Question","name":"What are the most common blocks that keep driven people stuck?","acceptedAnswer":{"@type":"Answer","text":"Most high-capacity people are not blocked by effort. They are held back by one of five things: fear (of failing or of being seen fail), a lack of a clear exciting target, a priority problem (doing the urgent over the vital), weak follow-through, or a limiting belief running quietly underneath. The Block Finder identifies which one is your keystone, the one holding the others in place."}},
-{"@type":"Question","name":"How long does the Block Finder take?","acceptedAnswer":{"@type":"Answer","text":"About two minutes. It is three quick questions, a short follow-up to pinpoint your exact block, and you get your result right away."}},
+{"@type":"Question","name":"How long does the Block Finder take?","acceptedAnswer":{"@type":"Answer","text":"About two minutes. It is a few quick questions that adapt to your answers, then you get your result right away."}},
 {"@type":"Question","name":"Is the Block Finder free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is completely free. You enter your email to unlock your full personalized result and first move."}}
 ]}
 </script>
@@ -200,7 +200,7 @@
   <div class="wrap">
     <div class="kicker">The Block Finder &middot; 2 minutes</div>
     <h1 class="anton" style="letter-spacing:.012em;">What's really stopping you?</h1>
-    <p class="sub">You're driven. You produce. So why does the next level keep slipping? Usually it's not effort, it's one hidden block. Find yours in 2 minutes.</p>
+    <p class="sub">You're driven, and yet something keeps holding you back from the next level. Take this 2-minute quiz to find your block, and how to get through it.</p>
     <p class="trust">Free &middot; Built for Christian entrepreneurs</p>
   </div>
 
@@ -208,8 +208,8 @@
   <div class="card">
     <!-- TOOL INTRO (shown inside the embedded widget) -->
     <div class="card-intro">
-      <div class="ci-head">What's really stopping you from hitting the next level?</div>
-      <div class="ci-sub">Answer a few quick questions to find out, <span class="ci-plus">+</span> the first step to fix it.</div>
+      <div class="ci-head">What keeps holding you back from the next level?</div>
+      <div class="ci-sub">Take the 2-minute quiz to find your block, <span class="ci-plus">+</span> how to get through it.</div>
     </div>
     <!-- QUIZ -->
     <div id="quizStep" class="step on">
@@ -528,12 +528,12 @@ function renderQ1(){
   });
 }
 function renderTarget(){
-  renderOpts(TARGET_Q.q, TARGET_Q.opts, "You're close. One more to pinpoint it.", function(i){
+  renderOpts(TARGET_Q.q, TARGET_Q.opts, null, function(i){
     lastPickLabel = TARGET_Q.opts[i].label; finish(TARGET_Q.opts[i].r);
   });
 }
 function renderPathQ1(){
-  renderOpts(PATH_Q1.q, PATH_Q1.opts, "You're close. A couple quick ones to pinpoint it.", function(i){
+  renderOpts(PATH_Q1.q, PATH_Q1.opts, null, function(i){
     var o = PATH_Q1.opts[i]; lastPickLabel = o.label;
     if(o.r){ finish(o.r); } else { pathTotal=3; go(renderPathQ2); }
   });
@@ -598,10 +598,10 @@ function setDoor(el, isGate){
 
 function showResult(){
   gtag("event","block_finder_complete",{block:RESULT.block});
-  document.getElementById("rName").textContent = "You're caught in " + RESULT.name + ".";
-  document.getElementById("rLead").textContent = RESULT.lead;
-  document.getElementById("rPunch").textContent = RESULT.punch;
-  document.getElementById("rPromise").textContent = RESULT.promise;
+  document.getElementById("rName").textContent = "The one block capping your next level is pinpointed.";
+  document.getElementById("rLead").textContent = "";
+  document.getElementById("rPunch").textContent = "Enter your email to see your block, why it's happening, and your first move to clear it.";
+  document.getElementById("rPromise").textContent = "It lands in your inbox in about two minutes. No spam, ever.";
   setDoor(document.getElementById("gateBookBtn"), true);
   document.getElementById("fixGate").style.display = "";
   document.getElementById("fixReveal").style.display = "none";
