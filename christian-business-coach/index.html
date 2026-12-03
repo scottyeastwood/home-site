@@ -104,22 +104,23 @@
   .direct-answer p{margin:0;font-size:16.5px;}
 
   /* Personas */
-  .personas{display:grid;grid-template-columns:1fr;gap:20px;max-width:900px;margin-top:6px;}
-  @media(min-width:720px){.personas{grid-template-columns:1fr 1fr;gap:24px 34px;}}
-  .persona{border-top:2px solid var(--line);padding-top:14px;}
-  .persona h3{font-size:16.5px;margin:0 0 6px;color:var(--navy);}
-  .persona p{margin:0;font-size:15px;color:var(--ink);line-height:1.5;}
-  .notfor{max-width:760px;margin-top:34px;}
-  .notfor h3{font-size:16px;color:var(--navy);margin:0 0 12px;}
+  .personas{display:grid;grid-template-columns:1fr;gap:2px 40px;max-width:980px;margin-top:12px;}
+  @media(min-width:720px){.personas{grid-template-columns:1fr 1fr;}}
+  .persona{position:relative;border-top:3px solid var(--navy);padding:18px 0 24px;}
+  .persona .pnum{font-family:'Anton',sans-serif;font-size:14px;letter-spacing:.14em;color:var(--blue);display:block;margin-bottom:8px;}
+  .persona h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.012em;font-size:clamp(19px,2.3vw,24px);line-height:1.04;margin:0 0 10px;color:var(--navy);}
+  .persona p{margin:0;font-size:15.5px;color:var(--ink);line-height:1.55;}
+  .notfor{max-width:760px;margin-top:40px;border-left:3px solid var(--line);padding-left:22px;}
+  .notfor h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.012em;font-size:19px;color:var(--navy);margin:0 0 14px;}
   .notfor ul{list-style:none;margin:0;padding:0;}
   .notfor li{position:relative;padding-left:26px;margin-bottom:10px;font-size:15.5px;line-height:1.5;}
   .notfor li::before{content:"\2715";position:absolute;left:0;color:var(--grey);font-weight:800;}
 
   /* Method / numbered steps */
   .method{max-width:760px;margin-top:6px;}
-  .method-row{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line);}
+  .method-row{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:24px 0;border-top:1px solid var(--line);align-items:start;}
   .method-row:first-child{border-top:none;padding-top:6px;}
-  .method-n{font-family:'Anton',sans-serif;font-size:30px;color:var(--blue);line-height:1;}
+  .method-n{font-family:'Anton',sans-serif;font-size:clamp(40px,5.4vw,54px);color:var(--blue);line-height:.85;min-width:1.4ch;}
   .method-row h3{font-size:18px;margin:0 0 6px;color:var(--navy);}
   .method-row p{margin:0;font-size:15.5px;color:var(--ink);line-height:1.55;}
 
@@ -140,7 +141,7 @@
 
   /* Meet the coach */
   .why-lead{display:flex;gap:22px;align-items:stretch;max-width:860px;}
-  .why-lead img{width:220px;flex:none;object-fit:cover;object-position:center 26%;
+  .why-lead img{width:320px;flex:none;object-fit:cover;object-position:center 42%;
     -webkit-mask-image:linear-gradient(to right, #000 64%, transparent 100%);
     mask-image:linear-gradient(to right, #000 64%, transparent 100%);}
   .why-lead .why-copy{flex:1;align-self:center;}
@@ -186,6 +187,11 @@
   .statement .big{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.015em;line-height:1.0;font-size:clamp(32px,6vw,66px);color:#fff;margin:0;}
   .statement .big em{font-style:normal;color:var(--blue);}
   .statement .attrib{margin:20px 0 0;color:#9fb6cc;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;}
+
+  /* Inline pull-quote */
+  .pull{max-width:760px;margin:34px 0 6px;padding:0;}
+  .pull p{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:1.02;font-size:clamp(22px,3.4vw,34px);color:var(--navy);margin:0;}
+  .pull p .sig{color:var(--blue);}
 
   /* FAQ accordions */
   .faq-wrap{max-width:760px;}
@@ -246,7 +252,7 @@
         <span class="hero-note">A 30-minute call to see if we're a good fit.</span>
       </div>
       <div class="hero-stats">
-        <div><div class="hstat-n">10+</div><div class="hstat-l">businesses run</div></div>
+        <div><div class="hstat-n">10+</div><div class="hstat-l">businesses ran</div></div>
         <div><div class="hstat-n">1:1</div><div class="hstat-l">every call is with Scotty</div></div>
         <div><div class="hstat-n">Free</div><div class="hstat-l">first 30-minute call</div></div>
       </div>
@@ -287,12 +293,13 @@
 <!-- WHO THIS IS FOR -->
 <section>
   <div class="wrap">
-    <div class="prose"><div class="kicker">Who this is for</div><h2 class="h2">This is built for a specific man</h2></div>
+    <div class="prose"><div class="kicker">Who this is for</div><h2 class="h2">This is built for a specific man</h2>
+    <p class="lead">If you see yourself in these, you're exactly who this was built for.</p></div>
     <div class="personas">
-      <div class="persona"><h3>The driven entrepreneur</h3><p>You've built something, you're making money, and you know there's another level. But working harder isn't the answer anymore.</p></div>
-      <div class="persona"><h3>The provider who's missing too much</h3><p>You want to provide an incredible life for your family, but you don't want your children growing up with a father who's always working.</p></div>
-      <div class="persona"><h3>The capable man who's stuck</h3><p>You know what needs to get done, but fear, uncertainty, procrastination, or competing priorities keep getting in the way.</p></div>
-      <div class="persona"><h3>The man who wants his priorities back</h3><p>You don't want to build a successful business at the expense of your relationship with God, your marriage, or your family.</p></div>
+      <div class="persona"><span class="pnum">01</span><h3>The driven entrepreneur</h3><p>You've built something real and you're making money. You can feel there's another level, and you already know grinding more hours isn't how you reach it.</p></div>
+      <div class="persona"><span class="pnum">02</span><h3>The provider who's missing too much</h3><p>You want to give your family an incredible life. What you refuse to give them is a father who's always working and never really there.</p></div>
+      <div class="persona"><span class="pnum">03</span><h3>The capable man who's stuck</h3><p>You know exactly what needs to get done. But fear, second-guessing, or ten competing priorities keep getting in the way, and you're tired of it.</p></div>
+      <div class="persona"><span class="pnum">04</span><h3>The man who wants his priorities back</h3><p>You will not build a successful business on the wreckage of your faith, your marriage, or your relationship with your kids. Growth can't cost you that.</p></div>
     </div>
     <div class="notfor">
       <h3>It's probably not for you if&hellip;</h3>
@@ -330,6 +337,7 @@
     <h2 class="h2">How faith actually shows up in the work</h2>
     <p>Faith should influence more than what we believe. It should influence how we work, how we treat people, how we manage our time, and what we prioritize.</p>
     <p style="margin-bottom:0;">We bring those principles into real decisions: how you lead your team, how you serve customers, how you pursue growth, and how you protect time for the people and responsibilities that matter most.</p>
+    <div class="pull"><p>Faith without works is <span class="sig">dead.</span></p></div>
   </div>
 </section>
 
